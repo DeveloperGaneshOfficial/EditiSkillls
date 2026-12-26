@@ -1,0 +1,92 @@
+{
+ "editor_typing": {
+  "file": "blocks/editor_typing.html",
+  "composition_id": "block-editor-typing",
+  "duration": 9.57
+ },
+ "terminal": {
+  "file": "blocks/terminal.html",
+  "composition_id": "block-terminal",
+  "duration": 5.32
+ },
+ "powershell": {
+  "file": "blocks/powershell.html",
+  "composition_id": "block-powershell",
+  "duration": 7.22
+ },
+ "browser": {
+  "file": "blocks/browser.html",
+  "composition_id": "block-browser",
+  "duration": 6.0
+ },
+ "follow_card": {
+  "file": "blocks/follow_card.html",
+  "composition_id": "block-follow-card",
+  "duration": 4.6
+ },
+ "keys": {
+  "file": "blocks/keys.html",
+  "composition_id": "block-keys",
+  "duration": 3.3
+ },
+ "cli": {
+  "file": "blocks/cli.html",
+  "composition_id": "block-cli",
+  "duration": 7.62
+ },
+ "diff": {
+  "file": "blocks/diff.html",
+  "composition_id": "block-diff",
+  "duration": 6.6
+ },
+ "traceback": {
+  "file": "blocks/traceback.html",
+  "composition_id": "block-traceback",
+  "duration": 11.32
+ },
+ "callout": {
+  "file": "blocks/callout.html",
+  "composition_id": "block-callout",
+  "duration": 4.4
+ },
+ "step": {
+  "file": "blocks/step.html",
+  "composition_id": "block-step",
+  "duration": 3.0
+ },
+ "browser_load": {
+  "file": "blocks/browser_load.html",
+  "composition_id": "block-browser-load",
+  "duration": 5.66
+ },
+ "explorer": {
+  "file": "blocks/explorer.html",
+  "composition_id": "block-explorer",
+  "duration": 6.3
+ },
+ "palette": {
+  "file": "blocks/palette.html",
+  "composition_id": "block-palette",
+  "duration": 4.84
+ },
+ "toast": {
+  "file": "blocks/toast.html",
+  "composition_id": "block-toast",
+  "duration": 5.8
+ },
+ "before_after": {
+  "file": "blocks/before_after.html",
+  "composition_id": "block-before-after",
+  "duration": 6.0
+ },
+ "chat": {
+  "file": "blocks/chat.html",
+  "composition_id": "block-chat",
+  "duration": 7.93
+ },
+ "code_flow": {
+  "file": "blocks/code_flow.html",
+  "composition_id": "block-code-flow",
+  "duration": 5.45
+ }
+}

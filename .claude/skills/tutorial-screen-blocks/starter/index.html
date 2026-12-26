@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=1080, height=1920"/>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script><style>*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0b0b12}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#0b0b12}
+#bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 38%,#1c1c2c 0%,#0d0d16 70%)}
+.blob{position:absolute;border-radius:50%;filter:blur(130px);opacity:.38}
+#b1{width:780px;height:780px;left:-240px;top:300px;background:#3b9d93}
+#b2{width:720px;height:720px;right:-270px;top:1000px;background:#5b92e6}
+#grid{position:absolute;inset:0;opacity:.07;background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:90px 90px}
+#handle{position:absolute;right:48px;font:500 22px 'JetBrains Mono',monospace;color:#9a9ab0}
+.host{position:absolute;inset:0}
+#handle{top:300px}</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="50.5" data-width="1080" data-height="1920">
+<div id="bg"><div class="blob" id="b1"></div><div class="blob" id="b2"></div><div id="grid"></div></div>
+<div id="handle">@developerganesh</div>
+<div class="host" id="s00-step" data-composition-id="s00-step" data-composition-src="compositions/s00-step.html" data-start="0.2" data-duration="2.8" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+<div class="host" id="s01-traceback" data-composition-id="s01-traceback" data-composition-src="compositions/s01-traceback.html" data-start="3.2" data-duration="11.62" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+<div class="host" id="s02-callout" data-composition-id="s02-callout" data-composition-src="compositions/s02-callout.html" data-start="15.02" data-duration="4.4" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+<div class="host" id="s03-diff" data-composition-id="s03-diff" data-composition-src="compositions/s03-diff.html" data-start="19.62" data-duration="6.6" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+<div class="host" id="s04-cli" data-composition-id="s04-cli" data-composition-src="compositions/s04-cli.html" data-start="26.42" data-duration="7.62" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+<div class="host" id="s05-editor-typing" data-composition-id="s05-editor-typing" data-composition-src="compositions/s05-editor-typing.html" data-start="34.24" data-duration="10.96" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+<div class="host" id="s06-follow-card" data-composition-id="s06-follow-card" data-composition-src="compositions/s06-follow-card.html" data-start="45.4" data-duration="4.6" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+</div>
+<script>window.__timelines=window.__timelines||{};const tl=gsap.timeline({paused:true});
+tl.to("#b1",{x:180,y:90,duration:50.5,ease:"none"},0).to("#b2",{x:-180,y:-120,duration:50.5,ease:"none"},0);
+window.__timelines["main"]=tl;</script></body></html>
