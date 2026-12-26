@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=720, height=1280" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:720px;height:1280px;overflow:hidden;background:#000}
+#root{position:relative;width:720px;height:1280px;background:#000;font-family:Inter,sans-serif;color:#fff;overflow:hidden}
+#brand{position:absolute;right:27px;top:18px;font-size:16px;font-weight:700;color:#2aa7d8}
+#brand span{color:#fff}
+#title{position:absolute;left:0;width:720px;top:96px;text-align:center;font-size:44px;font-weight:900;letter-spacing:-0.5px}
+#sub{position:absolute;left:0;width:720px;top:148px;text-align:center;font-size:22px;font-weight:700;font-style:italic;color:#ffd93b}
+#stage{position:absolute;left:65px;top:193px;width:590px;height:535px;border-radius:12px;border:1px solid #2b3140;overflow:hidden;
+ background:radial-gradient(ellipse at 50% 30%,#0d1428 0%,#070b17 70%,#04060d 100%)}
+#floor{position:absolute;left:0;right:0;top:452px;height:83px;background:linear-gradient(#141a28,#0a0e18)}
+.ring{position:absolute;width:52px;height:14px;border-radius:50%;border:3px solid #05070c;background:#020306;top:464px;margin-left:-26px}
+.ring.lit{border-color:#e9eef7;background:transparent;opacity:0}
+.m{position:absolute;width:50px;margin-left:-25px}
+.lbl{position:absolute;left:-10px;width:70px;text-align:center;font-size:25px;font-weight:700;color:#e8edf7}
+.body{position:absolute;left:0;right:0;bottom:0;border-radius:25px;background:#f6d324;overflow:hidden;box-shadow:inset -5px 0 0 rgba(0,0,0,.08)}
+.ov{position:absolute;left:0;right:0;bottom:0;background:#2a62b8;border-radius:0 0 25px 25px}
+.ov:before{content:"";position:absolute;left:14px;right:14px;top:10px;height:16px;background:#2457a6;border-radius:3px}
+.strap{position:absolute;top:0;width:5px;background:#2a62b8}
+.band{position:absolute;left:0;right:0;height:9px;background:#26262b}
+.eye{position:absolute;border-radius:50%;background:#fff;border:3px solid #8b8f98;box-shadow:0 0 0 2px #26262b}
+.eye i{position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:#4a2f1a}
+.mouth{position:absolute;left:19px;width:13px;height:7px;border-bottom:2.5px solid #3b2a14;border-radius:0 0 10px 10px}
+.arm{position:absolute;width:9px;height:24px;border-radius:5px;background:#f6d324}
+#chips{position:absolute;left:0;right:0;top:22px;display:flex;justify-content:center;gap:14px}
+.chip{width:62px;height:56px;border-radius:10px;background:#0f1730;border:1px solid #2b3550;text-align:center}
+.chip b{display:block;font-size:15px;color:#ffd93b;margin-top:5px}
+.chip span{display:block;font-size:24px;font-weight:700;color:#e8edf7}
+#code{position:absolute;left:65px;top:748px;width:590px;height:358px;border-radius:10px;background:#04060b;border:1px solid #0e121b;font-family:'JetBrains Mono',monospace;font-size:19px}
+.ln{position:absolute;left:0;height:31px;line-height:31px;white-space:pre;color:#dfe6f2}
+.ln .n{position:absolute;left:30px;color:#59705a;font-size:13px;width:16px;text-align:right}
+.ln .t{position:absolute;left:50px}
+.k{color:#5b9bf0}.f{color:#f2e6a0}.b{color:#e29a7a}.c{color:#6fa6f2}
+.hl{position:absolute;left:16px;right:15px;background:#07261a;border-left:3px solid #2fd37a;opacity:0}
+#wm{position:absolute;left:0;width:590px;top:333px;text-align:center;color:#46506a;font-size:14px;letter-spacing:.5px}
+#rng{position:absolute;top:96px;height:4px;border-radius:2px;background:#ffd93b;opacity:0;left:0;width:10px}
+#conf{position:absolute;left:0;top:0;width:590px;height:535px;pointer-events:none}
+.cf{position:absolute;width:4px;height:4px;background:#fff;opacity:0}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="__DUR__" data-width="720" data-height="1280">
+__AUDIO__
+  <div id="brand">@developer<span>ganesh</span></div>
+  <div id="title">__TITLE__</div>
+  <div id="sub">__SUB__</div>
+  <div id="stage">
+    <div id="floor"></div>
+    <div id="rings"></div>
+    <div id="chips"></div>
+    <div id="mins"></div>
+    <div id="rng"></div>
+    <div id="conf"></div>
+  </div>
+  <div id="code">
+    <div class="hl" id="hl" style="top:12px;height:31px"></div>
+    <div id="lines"></div>
+    <div id="wm">@developerganesh</div>
+  </div>
+</div>
+<script>
+/* DATA is written by scripts/build.py: values, code, chips and every timed step */
+const D=__DATA__;
+const W=D.W,N=W.length,MAXV=Math.max(...W);
+const DX=Math.min(88,480/(N-1)),X0=295-DX*(N-1)/2,FLOOR=452;
+const hOf=v=>40+170*v/MAXV;
+const slotX=k=>X0+DX*k;
+const WHITE='#e8edf7';
+document.getElementById('lines').innerHTML=D.CODE.map((c,i)=>`<div class="ln" style="top:${12+i*31}px"><span class="n">${i+1}</span><span class="t">${c}</span></div>`).join('');
+if(D.chips){document.getElementById('chips').innerHTML=D.chips.map(v=>`<div class="chip" id="chip${v}"><b>${v}</b><span>0</span></div>`).join('')}
+const mins=[],ringLit=[];
+const mroot=document.getElementById('mins'),rroot=document.getElementById('rings');
+W.forEach((v,i)=>{
+  const h=hOf(v),x=X0+DX*i;
+  const r=document.createElement('div');r.className='ring';r.style.left=x+'px';rroot.appendChild(r);
+  const rl=document.createElement('div');rl.className='ring lit';rl.style.left=x+'px';rroot.appendChild(rl);
+  const m=document.createElement('div');m.className='m';m.id='m'+i;
+  m.style.height=h+'px';m.style.top=(FLOOR+8-h)+'px';m.style.left=x+'px';
+  const two=(i%3!==1),eyeY=14+(i%2)*3;
+  m.innerHTML=`<div class="lbl" style="top:-34px">${v}</div>
+  <div class="body" style="height:${h}px">
+   <div class="ov" style="height:${Math.max(30,h*0.5)}px"></div>
+   <div class="strap" style="left:9px;height:${h*0.5}px"></div><div class="strap" style="right:9px;height:${h*0.5}px"></div>
+   <div class="band" style="top:${eyeY+8}px"></div>
+   ${two?`<div class="eye" style="left:6px;top:${eyeY}px;width:20px;height:20px"><i></i></div><div class="eye" style="left:24px;top:${eyeY}px;width:20px;height:20px"><i></i></div>`
+        :`<div class="eye" style="left:12px;top:${eyeY-2}px;width:26px;height:26px"><i></i></div>`}
+   <div class="mouth" style="top:${eyeY+30}px"></div>
+  </div>
+  <div class="arm" style="left:-6px;top:${h*0.42}px;transform:rotate(25deg)"></div><div class="arm" style="right:-6px;top:${h*0.42}px;transform:rotate(-25deg)"></div>`;
+  mroot.appendChild(m);mins.push({el:m,v,h,base:x,lbl:m.querySelector('.lbl')});ringLit.push(rl);
+});
+const conf=document.getElementById('conf'),cfs=[];
+for(let i=0;i<60;i++){const d=document.createElement('div');d.className='cf';
+ d.style.left=(30+(i*53)%530)+'px';d.style.top=(10+(i*29)%150)+'px';conf.appendChild(d);cfs.push(d)}
+
+const tl=gsap.timeline({paused:true});
+tl.from('#mins .m',{y:12,opacity:0,duration:0.4,stagger:0.04,ease:'back.out(2)'},0.05);
+tl.from('#title,#sub,#code',{opacity:0,duration:0.35},0);
+for(const a of D.A){
+  const T=a.t;
+  if(a.k==='hl') tl.set('#hl',{top:12+(a.a-1)*31,height:(a.b-a.a+1)*31,opacity:1},T);
+  else if(a.k==='hloff') tl.set('#hl',{opacity:0},T);
+  else if(a.k==='col') tl.set(a.ids.map(i=>mins[i].lbl),{color:a.c},T);
+  else if(a.k==='mv'){
+    const m=mins[a.id];
+    tl.to(m.el,{x:slotX(a.slot)-m.base,duration:a.dur,ease:'power2.inOut'},T);
+    if(a.y1!==undefined) tl.to(m.el,{y:a.y1,duration:a.dur,ease:a.ease||'power2.out'},T);
+    else if(a.arc) tl.to(m.el,{y:a.arc,duration:a.dur/2,ease:'power2.out',yoyo:true,repeat:1},T);
+  }
+  else if(a.k==='y') a.ids.forEach(i=>tl.to(mins[i].el,{y:a.y,duration:a.dur,ease:a.ease||'power2.out'},T));
+  else if(a.k==='ring') tl.to(ringLit[a.slot],{opacity:1,duration:0.2},T);
+  else if(a.k==='rng') tl.set('#rng',{left:slotX(a.lo)-27,width:DX*(a.hi-a.lo)+54,opacity:1},T);
+  else if(a.k==='rngoff') tl.set('#rng',{opacity:0},T);
+  else if(a.k==='chip'){
+    tl.set(`#chip${a.v} span`,{textContent:a.n,color:a.hot?'#ffa23a':WHITE},T);
+  }
+  else if(a.k==='done'){
+    cfs.forEach((d,i)=>{const dir=(i%2?1:-1);
+      tl.fromTo(d,{opacity:1,y:0,x:0},{immediateRender:false,opacity:0,y:200+(i%7)*40,x:dir*(20+(i*17)%90),duration:1.6,ease:'power1.out'},T+0.05*(i%10))});
+    a.order.forEach((id,k)=>tl.to(mins[id].el,{y:-14,duration:0.18,yoyo:true,repeat:1,ease:'power2.out'},T+0.06*k));
+  }
+}
+// reset so the clip loops
+const RT=D.END+0.2;
+tl.set('#hl',{opacity:0},RT);tl.set('#rng',{opacity:0},RT);
+tl.to(mins.map(m=>m.el),{opacity:0,duration:0.12},RT-0.12);
+tl.set(mins.map(m=>m.el),{x:0,y:0},RT);
+tl.set(mins.map(m=>m.lbl),{color:WHITE},RT);
+tl.set(ringLit,{opacity:0},RT);
+if(D.chips) D.chips.forEach(v=>tl.set(`#chip${v} span`,{textContent:0,color:WHITE},RT));
+tl.to(mins.map(m=>m.el),{opacity:1,duration:0.3,stagger:0.03},RT);
+window.__timelines=window.__timelines||{};
+window.__timelines['main']=tl;
+tl.seek(0);
+</script>
+</body>
+</html>

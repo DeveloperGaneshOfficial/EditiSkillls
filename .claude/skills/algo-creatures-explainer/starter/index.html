@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=720, height=1280" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:720px;height:1280px;overflow:hidden;background:#000}
+#root{position:relative;width:720px;height:1280px;background:#000;font-family:Inter,sans-serif;color:#fff;overflow:hidden}
+#brand{position:absolute;right:27px;top:18px;font-size:16px;font-weight:700;color:#2aa7d8}
+#brand span{color:#fff}
+#title{position:absolute;left:0;width:720px;top:96px;text-align:center;font-size:44px;font-weight:900;letter-spacing:-0.5px}
+#sub{position:absolute;left:0;width:720px;top:148px;text-align:center;font-size:22px;font-weight:700;font-style:italic;color:#ffd93b}
+#stage{position:absolute;left:65px;top:193px;width:590px;height:535px;border-radius:12px;border:1px solid #2b3140;overflow:hidden;
+ background:radial-gradient(ellipse at 50% 30%,#0d1428 0%,#070b17 70%,#04060d 100%)}
+#floor{position:absolute;left:0;right:0;top:452px;height:83px;background:linear-gradient(#141a28,#0a0e18)}
+.ring{position:absolute;width:52px;height:14px;border-radius:50%;border:3px solid #05070c;background:#020306;top:464px;margin-left:-26px}
+.ring.lit{border-color:#e9eef7;background:transparent;opacity:0}
+.m{position:absolute;bottom:0;width:50px;margin-left:-25px}
+.lbl{position:absolute;left:-10px;width:70px;text-align:center;font-size:25px;font-weight:700;color:#e8edf7}
+.body{position:absolute;left:0;right:0;bottom:0;border-radius:25px;background:#f6d324;overflow:hidden;box-shadow:inset -5px 0 0 rgba(0,0,0,.08)}
+.ov{position:absolute;left:0;right:0;bottom:0;background:#2a62b8;border-radius:0 0 25px 25px}
+.ov:before{content:"";position:absolute;left:14px;right:14px;top:10px;height:16px;background:#2457a6;border-radius:3px}
+.strap{position:absolute;top:0;width:5px;background:#2a62b8}
+.band{position:absolute;left:0;right:0;height:9px;background:#26262b}
+.eye{position:absolute;border-radius:50%;background:#fff;border:3px solid #8b8f98;box-shadow:0 0 0 2px #26262b}
+.eye i{position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:#4a2f1a}
+.mouth{position:absolute;left:19px;width:13px;height:7px;border-bottom:2.5px solid #3b2a14;border-radius:0 0 10px 10px}
+.arm{position:absolute;width:9px;height:24px;border-radius:5px;background:#f6d324}
+#code{position:absolute;left:65px;top:748px;width:590px;height:358px;border-radius:10px;background:#04060b;border:1px solid #0e121b;font-family:'JetBrains Mono',monospace;font-size:19px}
+.ln{position:absolute;left:0;height:31px;line-height:31px;white-space:pre;color:#dfe6f2}
+.ln .n{position:absolute;left:30px;color:#59705a;font-size:13px;width:16px;text-align:right}
+.ln .t{position:absolute;left:50px}
+.k{color:#5b9bf0}.f{color:#f2e6a0}.b{color:#e29a7a}.c{color:#6fa6f2}
+.hl{position:absolute;left:16px;right:15px;background:#07261a;border-left:3px solid #2fd37a;opacity:0}
+#wm{position:absolute;left:0;width:590px;top:333px;text-align:center;color:#46506a;font-size:14px;letter-spacing:.5px}
+#conf{position:absolute;left:0;top:0;width:590px;height:535px;pointer-events:none}
+.cf{position:absolute;width:4px;height:4px;background:#fff;opacity:0}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="16" data-width="720" data-height="1280">
+  <!-- add sound here: <audio id="sfx" src="assets/sfx.mp3" ...> -->
+  <div id="brand">@developer<span>ganesh</span></div>
+  <div id="title">BUBBLE SORT</div>
+  <div id="sub">...but with little yellow guys</div>
+  <div id="stage">
+    <div id="floor"></div>
+    <div id="rings"></div>
+    <div id="mins"></div>
+    <div id="conf"></div>
+  </div>
+  <div id="code">
+    <div class="hl" id="hl4" style="top:105px;height:31px"></div>
+    <div class="hl" id="hl5" style="top:136px;height:31px"></div>
+    <div class="hl" id="hl6" style="top:167px;height:31px"></div>
+    <div class="hl" id="hl78" style="top:198px;height:62px"></div>
+    <div class="hl" id="hl10" style="top:291px;height:31px"></div>
+    <div id="lines"></div>
+    <div id="wm" style="left:0;width:590px;top:333px">@developerganesh</div>
+  </div>
+</div>
+<script>
+/* EDIT: values, title/sub text, CODE lines and the loop below are the per-topic parts */
+const W=[4,1,3,9,2,6,5,8], N=8, X0=69, DX=64.4, FLOOR=452;
+const hOf=v=>36+21.5*v;
+const CODE=[
+ '<span class="k">def</span> <span class="f">bubble_sort</span>(a):',
+ '    n = <span class="b">len</span>(a)',
+ '    <span class="k">for</span> p <span class="k">in</span> <span class="b">range</span>(n - 1):',
+ '        swapped = <span class="c">False</span>',
+ '        <span class="k">for</span> i <span class="k">in</span> <span class="b">range</span>(n - 1 - p):',
+ '            <span class="k">if</span> a[i] &gt; a[i + 1]:',
+ '                a[i], a[i + 1] = a[i + 1], a[i]',
+ '                swapped = <span class="c">True</span>',
+ '        <span class="k">if not</span> swapped:',
+ '            <span class="c">break</span>'];
+document.getElementById('lines').innerHTML=CODE.map((c,i)=>`<div class="ln" style="top:${12+i*31}px"><span class="n">${i+1}</span><span class="t">${c}</span></div>`).join('');
+// build minions
+const mins=[], ringLit=[];
+const mroot=document.getElementById('mins'), rroot=document.getElementById('rings');
+W.forEach((v,i)=>{
+  const h=hOf(v), x=X0+DX*i;
+  const r=document.createElement('div');r.className='ring';r.style.left=x+'px';rroot.appendChild(r);
+  const rl=document.createElement('div');rl.className='ring lit';rl.style.left=x+'px';rroot.appendChild(rl);
+  const m=document.createElement('div');m.className='m';m.id='m'+i;
+  m.style.height=h+'px';m.style.top=(FLOOR+8-h)+'px';m.style.left=x+'px';m.style.bottom='auto';
+  const two=(i%3!==1);
+  const eyeY=14+(i%2)*3;
+  m.innerHTML=`<div class="lbl" style="top:-34px">${v}</div>
+  <div class="body" style="height:${h}px">
+   <div class="ov" style="height:${Math.max(30,h*0.5)}px"></div>
+   <div class="strap" style="left:9px;height:${h*0.5}px"></div><div class="strap" style="right:9px;height:${h*0.5}px"></div>
+   <div class="band" style="top:${eyeY+8}px"></div>
+   ${two?`<div class="eye" style="left:6px;top:${eyeY}px;width:20px;height:20px"><i></i></div><div class="eye" style="left:24px;top:${eyeY}px;width:20px;height:20px"><i></i></div>`
+        :`<div class="eye" style="left:12px;top:${eyeY-2}px;width:26px;height:26px"><i></i></div>`}
+   <div class="mouth" style="top:${eyeY+30}px"></div>
+  </div>
+  <div class="arm" style="left:-6px;top:${h*0.42}px;transform:rotate(25deg)"></div><div class="arm" style="right:-6px;top:${h*0.42}px;transform:rotate(-25deg)"></div>`;
+  mroot.appendChild(m);mins.push({el:m,v,h,x0:x,base:x,lbl:m.querySelector('.lbl')});ringLit.push(rl);
+});
+// confetti
+const conf=document.getElementById('conf'), cfs=[];
+for(let i=0;i<60;i++){const d=document.createElement('div');d.className='cf';const a=(i*137.5)%360;
+ d.style.left=(30+(i*53)%530)+'px';d.style.top=(10+(i*29)%150)+'px';conf.appendChild(d);cfs.push(d)}
+
+const tl=gsap.timeline({paused:true});
+let t=0.7;
+const arr=W.map((v,i)=>i); // arr[slot]=minion index
+const slotX=s=>X0+DX*s;
+const hl=id=>`#${id}`;
+function show(id,at){tl.set(hl(id),{opacity:1},at)}
+function hide(id,at){tl.set(hl(id),{opacity:0},at)}
+// start: minions pop in
+tl.from('#mins .m',{y:12,opacity:0,duration:0.4,stagger:0.04,ease:'back.out(2)'},0.05);
+tl.from('#title,#sub,#code',{opacity:0,duration:0.35},0);
+let pass=0, swappedAny, sortedFrom=N;
+let guard=0;
+const lastOps=[];
+let done=false;
+while(!done && guard++<20){
+  swappedAny=false;
+  show('hl4',t);hide('hl4',t+0.16);
+  for(let i=0;i<N-1-pass;i++){
+    const a=mins[arr[i]], b=mins[arr[i+1]];
+    show('hl5',t);hide('hl5',t+0.06);
+    show('hl6',t+0.06);
+    tl.set([a.lbl,b.lbl],{color:'#ffa23a'},t+0.06);
+    const gt=a.v>b.v;
+    t+=0.28;
+    if(gt){
+      hide('hl6',t);show('hl78',t);
+      const sx=slotX(i),sx2=slotX(i+1);
+      const dxa=sx2-a.base, dxb=sx-b.base;
+      // a hops over to the right, b slides left
+      tl.to(a.el,{x:dxa,duration:0.5,ease:'power2.inOut'},t);
+      tl.to(a.el,{y:-46,duration:0.25,ease:'power2.out',yoyo:true,repeat:1},t);
+      tl.to(b.el,{x:dxb,duration:0.5,ease:'power2.inOut'},t);
+      tl.to(b.el,{y:12,duration:0.25,ease:'sine.out',yoyo:true,repeat:1},t);
+      a.x0=sx2;b.x0=sx;
+      arr[i]=arr[i]^arr[i+1];arr[i+1]=arr[i]^arr[i+1];arr[i]=arr[i]^arr[i+1];
+      swappedAny=true;
+      t+=0.55;hide('hl78',t);
+    } else {hide('hl6',t);}
+    tl.set([a.lbl,b.lbl],{color:'#e8edf7'},t);
+  }
+  // slot N-1-pass now sorted
+  const s=N-1-pass;
+  tl.to(ringLit[s],{opacity:1,duration:0.2},t);
+  if(!swappedAny){
+    for(let k=0;k<s;k++)tl.to(ringLit[k],{opacity:1,duration:0.2},t+0.05*k);
+    done=true;
+  }
+  pass++;t+=0.12;
+}
+// break line + confetti
+show('hl10',t);
+cfs.forEach((d,i)=>{const dir=(i%2?1:-1);
+  tl.fromTo(d,{opacity:1,y:0,x:0},{immediateRender:false,opacity:0,y:200+(i%7)*40,x:dir*(20+(i*17)%90),duration:1.6,ease:'power1.out'},t+0.05*(i%10))});
+mins.forEach((m,i)=>tl.to(m.el,{y:-14,duration:0.18,yoyo:true,repeat:1,ease:'power2.out'},t+0.06*arr.indexOf(i)));
+console.log('sort end',t);
+// reset
+const RT=15.15;
+tl.set('#hl10',{opacity:0},RT);
+tl.to(mins.map(m=>m.el),{opacity:0,duration:0.12},RT-0.12);
+tl.set(mins.map(m=>m.el),{x:0,y:0},RT);
+tl.set(ringLit,{opacity:0},RT);
+tl.to(mins.map(m=>m.el),{opacity:1,duration:0.3,stagger:0.03},RT);
+window.__timelines=window.__timelines||{};
+window.__timelines['main']=tl;
+tl.seek(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=720, height=1280"/>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:720px;height:1280px;overflow:hidden;background:#0b0b12}
+#root{position:relative;width:720px;height:1280px;overflow:hidden;font-family:Inter,sans-serif;color:#fff;background:#0b0b12}
+#bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 35%,#1c1c2c 0%,#0d0d16 70%)}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.38}
+#b1{width:520px;height:520px;left:-160px;top:80px;background:#5b92e6}
+#b2{width:480px;height:480px;right:-180px;top:640px;background:#c656c9}
+#grid{position:absolute;inset:0;opacity:.07;background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:60px 60px}
+#eye{position:absolute;left:80px;top:96px;font:500 16px 'JetBrains Mono',monospace;letter-spacing:2px;color:#e6b13b}
+#ttl{position:absolute;left:80px;top:126px;font-size:46px;font-weight:800;letter-spacing:-1.5px;line-height:1.08}
+#ttl em{font-style:normal;color:#e6b13b}
+.card{position:absolute;left:80px;top:400px;width:560px;height:520px;border-radius:24px;padding:30px 34px;background:linear-gradient(160deg,#1b1b2a,#12121c);border:1.5px solid rgba(255,255,255,.12);border-top:5px solid var(--a);box-shadow:0 24px 60px rgba(0,0,0,.5);transform-origin:50% 0%;overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:center;font:500 15px 'JetBrains Mono',monospace;color:#9a9ab0}
+.chip{padding:5px 12px;border-radius:99px;background:var(--a);color:#14141c;font-weight:600;letter-spacing:1px}
+.term{margin-top:44px;font-weight:800;letter-spacing:-3.5px;line-height:1;white-space:nowrap}
+.full{margin-top:12px;font:400 19px 'JetBrains Mono',monospace;color:var(--a);white-space:nowrap}
+.rule{margin-top:26px;height:2px;width:70px;background:var(--a)}
+.mean{margin-top:26px;font-size:29px;font-weight:500;line-height:1.3;letter-spacing:-.3px;color:#eeeef6}
+.like{position:absolute;left:34px;right:34px;bottom:30px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.06);font-size:20px;color:#c9c9d8}
+.like b{margin-right:12px;font:600 14px 'JetBrains Mono',monospace;letter-spacing:1.5px;color:var(--a)}
+.dim{position:absolute;inset:0;background:#0b0b12;opacity:0;border-radius:20px}
+#prog{position:absolute;left:80px;top:990px;width:560px;display:flex;gap:4px}
+#prog i{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.12)}
+#foot{position:absolute;left:0;width:720px;top:1030px;text-align:center;font-size:21px;font-weight:600;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+#foot svg{vertical-align:-3px;margin-right:8px}
+#handle{position:absolute;left:0;width:720px;top:1190px;text-align:center;font:500 20px 'JetBrains Mono',monospace;color:#9a9ab0;letter-spacing:.5px}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="54.5" data-width="720" data-height="1280">
+<div id="bg"><div class="blob" id="b1"></div><div class="blob" id="b2"></div><div id="grid"></div></div>
+<div id="eye">AI GLOSSARY</div><div id="ttl"><em>20</em> terms you should<br>know in AI</div>
+<div id="c0" class="clip card" data-layout-allow-overlap data-layout-ignore data-start="0.5" data-duration="54.0" data-track-index="1" style="--a:#5b92e6;z-index:10">
+  <div class="top rv"><span class="n">TERM 01 / 20</span><span class="chip">MODELS</span></div>
+  <div class="term rv" style="font-size:78px">LLM</div><div class="full rv">Large Language Model</div><div class="rule rv"></div>
+  <div class="mean rv">AI trained on huge amounts of text to predict the next word.</div>
+  <div class="like rv"><b>LIKE</b>Autocomplete that read the whole internet.</div><div class="dim"></div></div>
+<div id="c1" class="clip card" data-layout-allow-overlap data-layout-ignore data-start="3.1" data-duration="51.4" data-track-index="1" style="--a:#5b92e6;z-index:11">
+  <div class="top rv"><span class="n">TERM 02 / 20</span><span class="chip">MODELS</span></div>
+  <div class="term rv" style="font-size:78px">Transformer</div><div class="full rv">The design behind LLMs</div><div class="rule rv"></div>
+  <div class="mean rv">A design that lets a model weigh which words matter most to each other.</div>
+  <div class="like rv"><b>LIKE</b>A reader who highlights the key words.</div><div class="dim"></div></div>
+<div id="c2" class="clip card" data-layout-allow-overlap data-layout-ignore data-start="5.7" data-duration="48.8" data-track-index="1" style="--a:#5b92e6;z-index:12">
+  <div class="top rv"><span class="n">TERM 03 / 20</span><span class="chip">MODELS</span></div>
+  <div class="term rv" style="font-size:58px">Foundation Model</div><div class="full rv">One model, many jobs</div><div class="rule rv"></div>
+  <div class="mean rv">A big general model you can adapt to many different tasks.</div>
+  <div class="like rv"><b>LIKE</b>A graduate you can train for any job.</div><div class="dim"></div></div>
+<div id="c3" class="clip card" data-layout-allow-overlap data-layout-ignore data-start="8.3" data-duration="46.2" data-track-index="1" style="--a:#5b92e6;z-index:13">
+  <div class="top rv"><span class="n">TERM 04 / 20</span><span class="chip">MODELS</span></div>
+  <div class="term rv" style="font-size:62px">Diffusion Model</div><div class="full rv">Images from noise</div><div class="rule rv"></div>
+  <div class="mean rv">Makes images by removing noise from random static, step by step.</div>
+  <div class="like rv"><b>LIKE</b>A sculptor revealing a statue.</div><div class="dim"></div></div>
+<div id="c4" class="clip card" data-layout-allow-overlap data-layout-ignore data-start="10.9" data-duration="43.6" data-track-index="1" style="--a:#e6b13b;z-index:14">
+  <div class="top rv"><span class="n">TERM 05 / 20</span><span class="chip">BASICS</span></div>
+  <div class="term rv" style="font-size:78px">Token</div><div class="full rv">Chunk of text</div><div class="rule rv"></div>
+  <div class="mean rv">A small piece of text, about three quarters of a word, that a model reads and writes.</div>
+  <div class="like rv"><b>LIKE</b>Lego bricks for sentences.</div><div class="dim"></div></div>
+<div id="c5" class="clip card" data-layout-allow-overlap data-layout-ignore data-start="13.5" data-duration="41.0" data-track-index="1" style="--a:#e6b13b;z-index:15">
+  <div class="top rv"><span class="n">TERM 06 / 20</span><span class="chip">BASICS</span></div>
+  <div class="term rv" style="font-size:78px">Parameters</div><div class="full rv">The model's dials</div><div class="rule rv"></div>
+  <div class="mean rv">The numbers a model adjusts while learning. More usually means more capable.</div>
+  <div class="like rv"><b>LIKE</b>Dials on a giant mixing desk.</div><div class="dim"></div></div>
+<div id="c6" class="clip card" data-layout-allow-overlap data-layout-ignore data-start="16.1" data-duration="38.4" data-track-index="1" style="--a:#e6b13b;z-index:16">
+  <div class="top rv"><span class="n">TERM 07 / 20</span><span class="chip">BASICS</span></div>
+  <div class="term rv" style="font-size:66px">Context Window</div><div class="full rv">Short-term memory</div><div class="rule rv"></div>
+  <div class="mean rv">How much text the model can look at in one go.</div>
+  <div class="like rv"><b>LIKE</b>A desk that only fits so many pages.</div><div class="dim"></div></div>
+<div id="c7" class="clip card" data-layout-allow-overlap data-layout-ignore data-start="18.7" data-duration="35.8" data-track-index="1" style="--a:#3b9d93;z-index:17">
+  <div class="top rv"><span class="n">TERM 08 / 20</span><span class="chip">USING</span></div>
+  <div class="term rv" style="font-size:78px">Prompt</div><div class="full rv">Your instruction</div><div class="rule rv"></div>
+  <div class="mean rv">The question or instruction you give the model.</div>
+  <div class="like rv"><b>LIKE</b>The order you hand the chef.</div><div class="dim"></div></div>
+<div id="c8" class="clip card" data-layout-allow-overlap data-layout-ignore data-start="21.3" data-duration="33.2" data-track-index="1" style="--a:#3b9d93;z-index:18">
+  <div class="top rv"><span class="n">TERM 09 / 20</span><span class="chip">USING</span></div>
+  <div class="term rv" style="font-size:72px">System Prompt</div><div class="full rv">Hidden ground rules</div><div class="rule rv"></div>
+  <div class="mean rv">Instructions that set the model's role and limits before you type anything.</div>
+  <div class="like rv"><b>LIKE</b>A job description on day one.</div><div class="dim"></div></div>
+<div id="c9" class="clip card" data-layout-allow-overlap data-layout-ignore data-start="23.9" data-duration="30.6" data-track-index="1" style="--a:#3b9d93;z-index:19">
+  <div class="top rv"><span class="n">TERM 10 / 20</span><span class="chip">USING</span></div>
+  <div class="term rv" style="font-size:78px">Temperature</div><div class="full rv">The creativity dial</div><div class="rule rv"></div>
+  <div class="mean rv">Controls how random the model's word choices are.</div>
+  <div class="like rv"><b>LIKE</b>Play it safe, or surprise me.</div><div class="dim"></div></div>
+<div id="c10" class="clip card" data-layout-allow-overlap data-layout-ignore data-start="26.5" data-duration="28.0" data-track-index="1" style="--a:#ea6a4b;z-index:20">
+  <div class="top rv"><span class="n">TERM 11 / 20</span><span class="chip">TRAINING</span></div>
+  <div class="term rv" style="font-size:78px">Training</div><div class="full rv">The learning phase</div><div class="rule rv"></div>
+  <div class="mean rv">Showing a model lots of data so it learns patterns.</div>
+  <div class="like rv"><b>LIKE</b>Years of studying before the exam.</div><div class="dim"></div></div>
+<div id="c11" class="clip card" data-layout-allow-overlap data-layout-ignore data-start="29.1" data-duration="25.4" data-track-index="1" style="--a:#ea6a4b;z-index:21">
+  <div class="top rv"><span class="n">TERM 12 / 20</span><span class="chip">TRAINING</span></div>
+  <div class="term rv" style="font-size:78px">Fine-tuning</div><div class="full rv">Specialising a model</div><div class="rule rv"></div>
+  <div class="mean rv">Extra training on your own data to teach a skill or style.</div>
+  <div class="like rv"><b>LIKE</b>A specialist course after graduating.</div><div class="dim"></div></div>
+<div id="c12" class="clip card" data-layout-allow-overlap data-layout-ignore data-start="31.7" data-duration="22.8" data-track-index="1" style="--a:#ea6a4b;z-index:22">
+  <div class="top rv"><span class="n">TERM 13 / 20</span><span class="chip">TRAINING</span></div>
+  <div class="term rv" style="font-size:78px">RLHF</div><div class="full rv">Learning from human feedback</div><div class="rule rv"></div>
+  <div class="mean rv">People rate the answers so the model learns what humans prefer.</div>
+  <div class="like rv"><b>LIKE</b>A coach scoring every attempt.</div><div class="dim"></div></div>
+<div id="c13" class="clip card" data-layout-allow-overlap data-layout-ignore data-start="34.3" data-duration="20.2" data-track-index="1" style="--a:#ea6a4b;z-index:23">
+  <div class="top rv"><span class="n">TERM 14 / 20</span><span class="chip">TRAINING</span></div>
+  <div class="term rv" style="font-size:78px">Inference</div><div class="full rv">Using the model</div><div class="rule rv"></div>
+  <div class="mean rv">Running a trained model to get an answer.</div>
+  <div class="like rv"><b>LIKE</b>Sitting the exam.</div><div class="dim"></div></div>
+<div id="c14" class="clip card" data-layout-allow-overlap data-layout-ignore data-start="36.9" data-duration="17.6" data-track-index="1" style="--a:#c656c9;z-index:24">
+  <div class="top rv"><span class="n">TERM 15 / 20</span><span class="chip">SEARCH</span></div>
+  <div class="term rv" style="font-size:78px">Embedding</div><div class="full rv">Meaning as numbers</div><div class="rule rv"></div>
+  <div class="mean rv">Text turned into numbers so similar meanings sit close together.</div>
+  <div class="like rv"><b>LIKE</b>GPS coordinates for meaning.</div><div class="dim"></div></div>
+<div id="c15" class="clip card" data-layout-allow-overlap data-layout-ignore data-start="39.5" data-duration="15.0" data-track-index="1" style="--a:#c656c9;z-index:25">
+  <div class="top rv"><span class="n">TERM 16 / 20</span><span class="chip">SEARCH</span></div>
+  <div class="term rv" style="font-size:62px">Vector Database</div><div class="full rv">Search by meaning</div><div class="rule rv"></div>
+  <div class="mean rv">Stores embeddings so you can find similar things fast.</div>
+  <div class="like rv"><b>LIKE</b>A library shelved by meaning, not title.</div><div class="dim"></div></div>
+<div id="c16" class="clip card" data-layout-allow-overlap data-layout-ignore data-start="42.1" data-duration="12.4" data-track-index="1" style="--a:#c656c9;z-index:26">
+  <div class="top rv"><span class="n">TERM 17 / 20</span><span class="chip">SEARCH</span></div>
+  <div class="term rv" style="font-size:78px">RAG</div><div class="full rv">Retrieval-Augmented Generation</div><div class="rule rv"></div>
+  <div class="mean rv">Fetches relevant documents first, then answers using them.</div>
+  <div class="like rv"><b>LIKE</b>An open-book exam.</div><div class="dim"></div></div>
+<div id="c17" class="clip card" data-layout-allow-overlap data-layout-ignore data-start="44.7" data-duration="9.8" data-track-index="1" style="--a:#a6bb50;z-index:27">
+  <div class="top rv"><span class="n">TERM 18 / 20</span><span class="chip">SAFETY</span></div>
+  <div class="term rv" style="font-size:72px">Hallucination</div><div class="full rv">Confident and wrong</div><div class="rule rv"></div>
+  <div class="mean rv">When a model states something false with full confidence.</div>
+  <div class="like rv"><b>LIKE</b>A friend who bluffs in a quiz.</div><div class="dim"></div></div>
+<div id="c18" class="clip card" data-layout-allow-overlap data-layout-ignore data-start="47.3" data-duration="7.2" data-track-index="1" style="--a:#a6bb50;z-index:28">
+  <div class="top rv"><span class="n">TERM 19 / 20</span><span class="chip">SAFETY</span></div>
+  <div class="term rv" style="font-size:78px">Guardrails</div><div class="full rv">Safety limits</div><div class="rule rv"></div>
+  <div class="mean rv">Rules that stop a model giving harmful or off-topic answers.</div>
+  <div class="like rv"><b>LIKE</b>Bumpers on a bowling lane.</div><div class="dim"></div></div>
+<div id="c19" class="clip card" data-layout-allow-overlap data-layout-ignore data-start="49.9" data-duration="4.6" data-track-index="1" style="--a:#ee9544;z-index:29">
+  <div class="top rv"><span class="n">TERM 20 / 20</span><span class="chip">AGENTS</span></div>
+  <div class="term rv" style="font-size:78px">AI Agent</div><div class="full rv">AI that takes action</div><div class="rule rv"></div>
+  <div class="mean rv">A model that plans, uses tools and finishes tasks by itself.</div>
+  <div class="like rv"><b>LIKE</b>An assistant who runs the errands.</div><div class="dim"></div></div>
+<div id="prog"><i id="k0"></i><i id="k1"></i><i id="k2"></i><i id="k3"></i><i id="k4"></i><i id="k5"></i><i id="k6"></i><i id="k7"></i><i id="k8"></i><i id="k9"></i><i id="k10"></i><i id="k11"></i><i id="k12"></i><i id="k13"></i><i id="k14"></i><i id="k15"></i><i id="k16"></i><i id="k17"></i><i id="k18"></i><i id="k19"></i></div><div id="foot"><svg width="16" height="20" viewBox="0 0 18 22" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"><path d="M3 2h12v18l-6-4.5L3 20z"/></svg>Save this for later</div>
+<div id="handle">@developerganesh</div></div>
+<script>
+const COL=['#5b92e6', '#5b92e6', '#5b92e6', '#5b92e6', '#e6b13b', '#e6b13b', '#e6b13b', '#3b9d93', '#3b9d93', '#3b9d93', '#ea6a4b', '#ea6a4b', '#ea6a4b', '#ea6a4b', '#c656c9', '#c656c9', '#c656c9', '#a6bb50', '#a6bb50', '#ee9544'],TICK=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19],N=20,STEP=2.6,LEAD=0.5,GAP=40,STACK=150,TOTAL=54.5;
+const gap=m=>Math.min(GAP,STACK/Math.max(1,m)), ssc=m=>Math.min(.05,.24/Math.max(1,m)), dm=k=>Math.min(.75,.22*k);
+const tl=gsap.timeline({paused:true});
+tl.to("#b1",{x:120,y:60,duration:TOTAL,ease:"none"},0).to("#b2",{x:-120,y:-80,duration:TOTAL,ease:"none"},0);
+tl.from("#eye",{autoAlpha:0,y:8,duration:.3},0).from("#ttl",{autoAlpha:0,y:12,duration:.4},.1);
+if(document.getElementById("foot")) tl.from("#foot",{autoAlpha:0,duration:.4},LEAD);
+for(let j=0;j<N;j++){
+  const s=LEAD+j*STEP;
+  tl.fromTo("#c"+j,{y:170,autoAlpha:0},{y:0,autoAlpha:1,duration:.5,ease:"back.out(1.25)"},s);
+  tl.from("#c"+j+" .rv",{autoAlpha:0,y:14,duration:.3,stagger:.1,ease:"power2.out"},s+.22);
+  tl.to("#b1",{backgroundColor:COL[j],duration:.5},s);
+  tl.to("#k"+TICK[j],{backgroundColor:COL[j],duration:.25},s+.1);
+  for(let i=0;i<j;i++){const k=j-i;
+    tl.fromTo("#c"+i,{y:-gap(j-1)*(k-1),scale:1-ssc(j-1)*(k-1)},{y:-gap(j)*k,scale:1-ssc(j)*k,duration:.5,ease:"power3.out",immediateRender:false},s);
+    tl.fromTo("#c"+i+" .dim",{opacity:dm(k-1)},{opacity:dm(k),duration:.5,immediateRender:false},s);
+  }
+}
+window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;
+</script></body></html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=720, height=1280" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<script src="assets/flat.js"></script>
+<script src="assets/content.js"></script>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 720px; height: 1280px; overflow: hidden; background: #f4f1ea; }
+#film { position: absolute; inset: 0; background: #f4f1ea; color: #1b2033; }
+svg { position: absolute; left: 0; top: 0; }
+.head { position: absolute; left: 0; width: 720px; top: 96px; text-align: center; opacity: 0; }
+.head small { display: block; font: 700 19px/26px "JetBrains Mono", monospace; letter-spacing: 4px; }
+.head b { display: block; font: 700 74px/92px "Oswald", sans-serif; white-space: nowrap; }
+.cap { position: absolute; left: 60px; width: 600px; top: 1060px; text-align: center; font: 900 35px/50px "Inter", sans-serif; opacity: 0; }
+.cap span { color: #676b78; }
+text { font-family: "JetBrains Mono", monospace; font-weight: 700; }
+</style>
+</head>
+<body>
+<div id="film" data-composition-id="film" data-width="720" data-height="1280" data-start="0" data-duration="12" data-fps="30">
+  <svg id="stage" width="720" height="1280" viewBox="0 0 720 1280"></svg>
+  <!-- add the sound: <audio id="music" src="assets/soundtrack.m4a" data-start="0" data-duration="12" data-track-index="5"></audio> -->
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  FL.film(CONTENT);
+</script>
+</body>
+</html>

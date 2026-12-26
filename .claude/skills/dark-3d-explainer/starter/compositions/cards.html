@@ -1,0 +1,20 @@
+<template>
+<style>
+#root{position:absolute;inset:0;font-family:"Outfit";color:#eef1f8}
+#root .c{position:absolute;inset:0}
+#root .box{position:absolute;border:2px solid;background:rgba(6,11,20,.93);border-radius:20px}
+#root .t{position:absolute;left:0;width:720px;text-align:center;white-space:nowrap}
+#root .h{font-weight:700}
+#root .m{font-family:"JetBrains Mono"}
+/* title treatments: pick ONE per video, or design a new one for the topic */
+#root .side{position:absolute;left:44px;width:640px;border-left:6px solid;padding-left:22px}            /* editorial: small kicker over large left text */
+#root .side b{display:block;font-size:44px;line-height:1.12}
+#root .huge{position:absolute;left:0;width:720px;text-align:center;font-weight:700;font-size:96px;letter-spacing:-2px}  /* one giant word */
+#root .lower{position:absolute;left:44px;width:632px;text-align:center;font-size:34px;font-weight:700;line-height:1.25}  /* subtitle under the objects */
+#root .log{position:absolute;left:44px;width:640px;font-family:"JetBrains Mono";white-space:nowrap}      /* console / query lines; data-type="s" types them */
+</style>
+<div id="root" data-composition-id="cards" data-width="720" data-height="1280">
+<!-- <div class="clip c" data-start="1" data-duration="5" data-track-index="0"><div class="in c">...</div></div> -->
+</div>
+<script>window.__timelines["cards"] = DX.cards(60);</script>
+</template>

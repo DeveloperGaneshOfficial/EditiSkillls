@@ -1,0 +1,19 @@
+<template>
+<style>
+#root{position:absolute;inset:0;overflow:hidden;background:linear-gradient(#030712 0%,#071120 12%,#030711 30%,#02040b 100%);font-family:"JetBrains Mono";color:#eef1f8}
+#w-canvas{position:absolute;left:0;top:0}
+#w-tint{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 20%,rgba(150,20,40,.35) 100%);opacity:0}
+#root .a{position:absolute;left:0;top:0;transform-origin:0 0;opacity:0}
+#root .in{position:absolute;transform:translate(-50%,-50%);white-space:nowrap}
+.tag{border:2px solid;border-radius:30px;padding:0 14px;height:36px;font:700 19px/32px "JetBrains Mono";background:rgba(8,12,22,.9)}
+.white{color:#e9edf7;border-color:#8a90a0}.blue{color:#b9e6ff;border-color:#4a7ed0}.red{color:#ff7078;border-color:#a93440}.green{color:#5cf0a8;border-color:#27805a}.purple{color:#b794ff;border-color:#5b41a8}.amber{color:#ffe45c;border-color:#9a741c}.cyan{color:#4ce8f5;border-color:#1f6a7c}.grey{color:#aab2c5;border-color:#4b5266}
+.code{font:700 26px/40px "JetBrains Mono";text-shadow:0 2px 6px #000}
+.pill{border:3px solid #8fb4ee;border-radius:30px;padding:0 16px;height:44px;font:400 20px/38px "JetBrains Mono";background:rgba(8,12,22,.92);color:#cfe0ff;transform:translate(0,-50%)!important}
+</style>
+<div id="root" data-composition-id="world" data-width="720" data-height="1280">
+<div id="w-tint"></div>
+<canvas id="w-canvas" width="720" height="1280"></canvas>
+<!-- labels and bubbles for this video -->
+</div>
+<script src="assets/scenes.js"></script>
+</template>

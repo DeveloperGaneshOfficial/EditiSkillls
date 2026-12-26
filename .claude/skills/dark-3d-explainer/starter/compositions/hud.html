@@ -1,0 +1,16 @@
+<template>
+<style>
+#root{position:absolute;inset:0;font-family:"Outfit";color:#fff}
+#hud-badge{position:absolute;left:31px;top:36px;width:75px;height:48px;border-radius:11px;background:#fff;color:#1f4f80;font:700 29px/46px "Outfit";text-align:center}
+#hud-title{position:absolute;left:123px;top:44px;font:700 22px/32px "Outfit";white-space:nowrap}
+#hud-series{position:absolute;right:32px;top:48px;font:400 19px/24px "JetBrains Mono";color:#8fb4ee}
+#hud-handle{position:absolute;left:0;width:720px;top:1244px;text-align:center;font:400 20px/24px "JetBrains Mono";color:#7d8494}
+</style>
+<div id="root" data-composition-id="hud" data-width="720" data-height="1280">
+  <div id="hud-badge" data-var-text="badge">Aa</div>
+  <div id="hud-title" data-var-text="title">TOPIC</div>
+  <div id="hud-series" data-var-text="series"></div>
+  <div id="hud-handle" data-var-text="handle">@handle</div>
+</div>
+<script>window.__timelines["hud"] = gsap.timeline({ paused: true });</script>
+</template>

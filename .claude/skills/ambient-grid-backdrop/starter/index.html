@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=720, height=1280"/>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:720px;height:1280px;overflow:hidden;background:#0b0b12}
+#root{position:relative;width:720px;height:1280px;overflow:hidden;background:#0b0b12}
+#bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 35%,#1c1c2c 0%,#0d0d16 70%)}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.38}
+#b1{width:520px;height:520px;left:-160px;top:80px;background:#5b92e6}
+#b2{width:480px;height:480px;right:-180px;top:640px;background:#c656c9}
+#grid{position:absolute;inset:0;opacity:.07;background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:60px 60px}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="10" data-width="720" data-height="1280">
+<div id="bg"><div class="blob" id="b1"></div><div class="blob" id="b2"></div><div id="grid"></div></div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+tl.to("#b1",{x:120,y:60,duration:10,ease:"none"},0).to("#b2",{x:-120,y:-80,duration:10,ease:"none"},0);
+tl.to("#b1",{backgroundColor:"#3b9d93",duration:2},4);
+window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;
+</script></body></html>
